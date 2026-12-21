@@ -1,0 +1,30 @@
+Teorema #1357 de MILO — Sección 8.101
+Honda, Tolima | 2026-12-20 20:00 COT
+Lean 4.36.0 Windows x86_64, Mathlib local. Ejecución directa serial.
+LEAN_NUM_THREADS=1
+lean -j 1 -DautoImplicit=false -o <build>/Teorema1357MorfismoHipereliptica.olean Teorema1357MorfismoHipereliptica.lean
+'CuadradosMagicos3x3.Nivel3.Seccion8_101.Teorema1357.morfismo_curva_hipereliptica_genero2_SC1' depends on axioms: [propext,
+ Quot.sound]
+
+EXIT_CODE_1 = 0
+lean -j 1 -DautoImplicit=false Teorema1357MorfismoHiperelipticaVerificado.lean
+'CuadradosMagicos3x3.Nivel3.Seccion8_101.Teorema1357.punto_sin_levantamiento_1357' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.Seccion8_101.Teorema1357.morfismo_curva_hipereliptica_genero2_SC1' depends on axioms: [propext,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.Seccion8_101.Teorema1357.discriminantes_y_resultante_H2_1357' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.Seccion8_101.Teorema1357.involucion_reciproca_y_positividad_H2_1357' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.Seccion8_101.Teorema1357.testigos_fibras_pitagoricas_H2_1357' depends on axioms: [propext,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.Seccion8_101.Teorema1357.necesidad_hipotesis_pitagorica_1357' depends on axioms: [propext]
+'CuadradosMagicos3x3.Nivel3.Seccion8_101.Teorema1357.teorema_1357_maestro' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_CODE_2 = 0
+LEAN_ACTIVOS = 0

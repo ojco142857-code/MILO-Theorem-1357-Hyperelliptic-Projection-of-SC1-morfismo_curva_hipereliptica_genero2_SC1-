@@ -1,0 +1,142 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\setlength{\hoffset}{0cm}\setlength{\voffset}{0cm}\setlength{\oddsidemargin}{-0.04cm}\setlength{\evensidemargin}{-0.04cm}\setlength{\textwidth}{16cm}\setlength{\topmargin}{-0.04cm}\setlength{\headheight}{0cm}\setlength{\headsep}{0cm}\setlength{\textheight}{24.7cm}\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\refname}{Referencias}
+\newcommand{\tablacaption}[1]{\par\smallskip\refstepcounter{table}\small\textbf{Tabla \thetable:} #1}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\small MILO \quad / \quad NIVEL 3 \quad / \quad SECCIÓN 8.101}\par
+{\Large\bfseries De tres ecuaciones de norma a una curva de género dos en cuadrados mágicos\par}
+Teorema \#1357 del Índice Maestro de MILO\\
+{\small\texttt{morfismo\_curva\_hipereliptica\_genero2\_SC1}}\par
+\textbf{Guillermo Antonio Rojas Avilés}\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}\\
+20 de diciembre de 2026
+\end{center}
+\begin{abstract}
+En la configuración simplemente central SC1 del nivel triprimo de MILO, dos condiciones de cuadrado comparten las coordenadas de una tercera ecuación pitagórica. Estudiamos qué información queda al parametrizar esta última y multiplicar las dos primeras. La identidad resultante conduce a una quíntica con un factor lineal y dos cuadráticos recíprocos. Calculamos sus discriminantes y su resultante, establecemos la ausencia de raíces múltiples para datos pitagóricos no nulos e identificamos la simetría inducida por el intercambio de parámetros. El análisis de una fibra muestra que incluso una abscisa cuadrada y una ordenada racional pueden encubrir dos factores individualmente no cuadrados. Esta distinción precisa el uso de la curva como filtro diofántico. Las identidades enteras y los ejemplos disponen de pruebas en Lean y de un control simbólico independiente.
+\end{abstract}
+\textbf{Palabras clave.} Cuadrados mágicos, normas, curva hiperelíptica, resultante, formalización.
+\section{Introducción y alcance del resultado}
+El problema $9/9$ pide nueve enteros distintos de la forma $+z^2$, con $z\in\Z_{>0}$, en una matriz primitiva de orden tres. Las tres filas, las tres columnas y las dos diagonales deben sumar lo mismo. Si $E$ es la entrada central y $S$ la suma, las cuatro líneas centrales suman $3S+3E=4S$. De ahí $S=3E$ y cada par opuesto suma $2E$. Primitividad significa que el máximo común divisor de las nueve entradas es uno.
+
+MILO distingue los niveles por el número de primos distintos de $E$. Después de los cierres internos de $N_1$ y $N_2$, el nivel $N_3$ estudia $E=p^{2a}q^{2b}r^{2c}$ con primos distintos. La sección 8.101 trata la configuración simplemente central SC1 de signos $(1,-1,-1,-1,-1,1)$. Su pregunta local es cómo aprovechar una tercera ecuación de norma que vincula dos representaciones cuadráticas.
+
+\textbf{Teorema \#1357.} Sean $A,B,R,u,v,c_p,c_q\in\Z$ con $A^2+B^2=R^2$. Supóngase que
+\begin{align}
+ c_p^2&=R^2(u^2-v^2)^2+B^2(2uv)^2,\label{p}\\
+ c_q^2&=A^2(u^2-v^2)^2+R^2(2uv)^2.\label{q}
+\end{align}
+Defínanse las formas homogéneas
+\begin{align*}
+ Q_1&=R^2(u^4+v^4)+2(B^2-A^2)u^2v^2,\\
+ Q_2&=A^2(u^4+v^4)+2(A^2+2B^2)u^2v^2.
+\end{align*}
+Entonces $c_p^2=Q_1$, $c_q^2=Q_2$ y
+\begin{equation}\label{prod}
+ (uvc_pc_q)^2=u^2v^2 Q_1 Q_2.
+\end{equation}
+La extensión estudiada aquí determina la separabilidad de los factores para $ABR\ne0$, la acción de la reciprocidad y las condiciones de retorno desde la curva.
+
+\textbf{Delimitación honesta del alcance.} La identidad es universal bajo sus tres hipótesis. La aplicación geométrica produce una condición necesaria. Recuperar las raíces originales requiere pruebas adicionales, incluso cuando la abscisa es cuadrada. Permanecen abiertos el cierre global de $N_3$ y el problema $9/9$ para $\omega(E)\ge4$.
+
+\section{Origen aritmético de la proyección}
+La cuestión se relaciona con el estudio de cuadrados de cuadrados de Bremner \cite{bremner} y el enfoque gaussiano de Cain \cite{cain}. Los trabajos sobre potencias mágicas \cite{rome} y sobre el modelo geométrico de orden tres \cite{auel} ofrecen dos contextos complementarios. Aquí el objeto de estudio es la proyección de una configuración concreta.
+
+En la notación interna de SC1, escribir una cantidad gaussiana como $(u+iv)^2$ da coordenadas $V_1=u^2-v^2$, $V_2=2uv$ y norma $M^2$ con $M=u^2+v^2$. La aritmética gaussiana organiza identidades entre enteros. Todas las entradas del cuadrado buscado siguen sujetas a positividad estricta. Las dos normas restantes pesan las coordenadas con coeficientes distintos.
+
+\textbf{Demostración del teorema.} En \eqref{p}, desarrollar el primer cuadrado aporta el término mixto $-2R^2u^2v^2$. El segundo aporta $4B^2u^2v^2$. Su coeficiente neto es $4B^2-2R^2=2(B^2-A^2)$. En \eqref{q} el coeficiente correspondiente es $4R^2-2A^2=2(A^2+2B^2)$. Los términos extremos proceden exclusivamente de $(u^2-v^2)^2$. Se obtienen así $Q_1$ y $Q_2$. Multiplicar las dos identidades por $u^2v^2$ prueba \eqref{prod} sin introducir denominadores. \hfill$\square$
+\section{De las dos formas a una curva de género dos}
+Para $v\ne0$ se toman $t=u^2/v^2$ e $y=uvc_pc_q/v^6$. La potencia seis procede del grado doce del miembro derecho de \eqref{prod}. Con
+\[
+ f(t)=R^2(t-1)^2+4B^2t,\qquad
+ g(t)=A^2(t-1)^2+4R^2t
+\]
+se tiene $Q_1=v^4f(t)$ y $Q_2=v^4g(t)$. Así se obtiene el modelo afín
+\begin{equation}\label{curva}
+ H_2^{(A,B)}\colon\quad y^2=t f(t)g(t).
+\end{equation}
+Es importante distinguir los grados. Las formas iniciales son cuárticas en $u,v$, pero $f,g$ son cuadráticas en $t$. La sustitución absorbe el signo de $u/v$ y la multiplicación conserva únicamente el producto de las ordenadas con su signo.
+
+Bajo $ABR\ne0$ los discriminantes son
+\[
+ \Delta_f=-16A^2B^2,\qquad \Delta_g=16B^2R^2.
+\]
+Por tanto cada factor tiene dos raíces distintas sobre una clausura algebraica. Para descartar una raíz compartida basta observar que
+\[
+ R^2 g(t)-A^2 f(t)=4Ct,\qquad C=R^4-A^2B^2=A^4+A^2B^2+B^4>0.
+\]
+Una raíz común sería cero, imposible porque $f(0)=R^2$ y $g(0)=A^2$. El mismo cálculo da $\operatorname{Res}(f,g)=16C^2$.
+
+En característica cero el polinomio de la derecha de \eqref{curva} tiene cinco raíces simples y grado cinco. La proyección a $t$ del modelo proyectivo liso es de grado dos. Ramifica en esas cinco raíces y en infinito, donde la función tiene polo de orden impar. Por Riemann--Hurwitz, $2g_H-2=2(-2)+6=2$, y por ello $g_H=2$. Este razonamiento geométrico usa los cálculos enteros formalizados y se expone aquí por separado.
+
+\section{Reciprocidad y pérdida de información}
+El intercambio de $u,v$ preserva las formas. En la carta $t\ne0$ induce
+\[
+ (t,y)\longmapsto(1/t,y/t^3).
+\]
+En efecto, cada cuadrática verifica $t^2 f(1/t)=f(t)$ y análogamente para $g$. La involución intercambia la fibra de cero con la del infinito. Para reconstruir datos de norma desde $t\ne0$ es necesario que $t$ sea cuadrado racional. Satisfecha esa condición basta comprobar una de las dos clases de cuadrado, siempre que el factor elegido sea no nulo. En efecto, si $t=s^2$ y $f(t)=d^2$, entonces $g(t)=(y/(sd))^2$. Esto recupera el sistema de normas, aún sujeto a las condiciones aritméticas de SC1.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering\small
+\begin{tabular}{lrrr}
+\hline
+$(A,B,R)$ & $\Delta_f$ & $\Delta_g$ & $\operatorname{Res}(f,g)$\\\hline
+$(3,4,5)$ & $-2\,304$ & $6\,400$ & $3\,701\,776$\\
+$(15,8,17)$ & $-230\,400$ & $295\,936$ & $76\,443\,402\,256$\\\hline
+\end{tabular}
+\tablacaption{Invariantes de las dos fibras pitagóricas.}
+\end{minipage}
+\end{center}
+
+En $u=v=1$ se tiene $t=1$, $Q_1=4B^2$, $Q_2=4R^2$. Elegir $c_p=2B$, $c_q=2R$ da $y=4BR$. Las fibras de la tabla producen $(1,80)$ y $(1,544)$. Estos puntos corresponden a $u^2-v^2=0$, por lo que no proporcionan por sí solos una configuración mágica admisible.
+
+\textbf{Un punto que no recupera las dos raíces.} En la primera fibra,
+\[
+ f(t)=25t^2+14t+25,\qquad g(t)=9t^2+82t+9.
+\]
+La diferencia $f-g=16(t-4)(t-1/4)$ permite elegir $t=4$ sin búsqueda numérica. Allí $f(4)=g(4)=481$ y $4\cdot481^2=962^2$. Aunque $(4,962)$ pertenece a la curva y $4$ es cuadrado, se tiene $21^2<481<22^2$. Un entero que es cuadrado de un racional es cuadrado entero, pues el denominador de la fracción reducida debe dividir al numerador. Por tanto ninguna reescala de $u/v=\pm2$ resuelve ambas normas. El producto ha ocultado un factor no cuadrado común.
+
+\section{Verificación formal en Lean 4.36.0 + Mathlib}
+El extracto \texttt{Teorema1357MorfismoHipereliptica.lean} reproduce la declaración de la sección 8.101. El segundo módulo añade el sufijo \texttt{Verificado} antes de la extensión y reutiliza el primero. En la tabla, P representa \texttt{propext}, C representa \texttt{Classical.choice} y Q representa \texttt{Quot.sound}.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering\footnotesize
+\begin{tabular}{@{}p{8.1cm}p{5.6cm}l@{}}
+\hline
+Declaración & Resultado & Axiomas\\\hline
+\texttt{morfismo\_curva\_hipereliptica\_genero2\_SC1}& Dos formas y producto & P,Q\\
+\texttt{discriminantes\_y\_resultante\_H2\_1357}& Invariantes y signos & P,C,Q\\
+\texttt{involucion\_reciproca\_y\_positividad\_H2\_1357}& Simetría y positividad & P,C,Q\\
+\texttt{testigos\_fibras\_pitagoricas\_H2\_1357}& Dos fibras en $t=1$ & P,Q\\
+\texttt{necesidad\_hipotesis\_pitagorica\_1357}& Fallo sin Pitágoras & P\\
+\texttt{punto\_sin\_levantamiento\_1357}& Obstrucción en $t=4$ & P,C,Q\\
+\texttt{teorema\_1357\_maestro}& Enunciado y cuatro extensiones & P,C,Q\\\hline
+\end{tabular}
+\tablacaption{Dependencias de las declaraciones, según \texttt{\#print axioms}.}
+\end{minipage}
+\end{center}
+
+La compilación serial de ambos módulos dio \texttt{EXIT\_CODE = 0}, sin errores ni advertencias, con cero usos de \texttt{sorry}, \texttt{sorryAx} y \texttt{native\_decide}. El control independiente con SymPy 1.14.0 opera sobre polinomios exactos. La declaración conjunta agrupa el teorema original y las cuatro extensiones iniciales. El punto sin levantamiento se comprueba por separado.
+
+La certificación cubre las identidades en enteros y los ejemplos indicados. La interpretación en el modelo proyectivo liso y el argumento sobre el género pertenecen a la demostración escrita. El problema de clasificar las imágenes racionales que satisfacen todas las condiciones de SC1 sigue abierto.
+\begin{thebibliography}{9}
+\bibitem{bremner} A. Bremner, \emph{On squares of squares}, Acta Arithmetica 88 (1999), 289--297. \url{https://matwbn.icm.edu.pl/ksiazki/aa/aa88/aa8837.pdf}.
+\bibitem{cain} O. Cain, \emph{Gaussian Integers, Rings, Finite Fields, and the Magic Square of Squares}, arXiv:1908.03236 (2019). \url{https://arxiv.org/abs/1908.03236}.
+\bibitem{rome} N. Rome y S. Yamagishi, \emph{On the existence of magic squares of powers}, Research in Number Theory 11, 91 (2025). \url{https://doi.org/10.1007/s40993-025-00671-5}.
+\bibitem{auel} A. Auel y B. Singer, \emph{The algebraic geometry of 3-by-3 magic squares of squares}, arXiv:2609.09351 (2026). \url{https://arxiv.org/abs/2609.09351}.
+\bibitem{milo} Proyecto MILO. Sección 8.101, Teorema \#1357, \texttt{FORMAL\_N3/CurvaGenero5yE2E3\_SC1\_8\_101.lean}, líneas 148--175.
+\bibitem{adj} G. A. Rojas Avilés. \emph{Demostración completa del Teorema \#1357}. Documento adjunto, MILO, 2026.
+\end{thebibliography}
+\end{document}

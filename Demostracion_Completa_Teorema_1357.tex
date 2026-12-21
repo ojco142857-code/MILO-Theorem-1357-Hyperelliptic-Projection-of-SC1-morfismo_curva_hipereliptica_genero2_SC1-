@@ -1,0 +1,213 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\setlength{\hoffset}{0cm}\setlength{\voffset}{0cm}\setlength{\oddsidemargin}{-0.04cm}\setlength{\evensidemargin}{-0.04cm}\setlength{\textwidth}{16cm}\setlength{\topmargin}{-0.04cm}\setlength{\headheight}{0cm}\setlength{\headsep}{0cm}\setlength{\textheight}{24.7cm}\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\refname}{Referencias}
+\newcommand{\tablacaption}[1]{\par\smallskip\refstepcounter{table}\small\textbf{Tabla \thetable:} #1}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\small MILO \quad / \quad NIVEL 3 \quad / \quad SECCIÓN 8.101}\par
+{\Large\bfseries Demostración completa del Teorema \#1357\\La proyección hiperelíptica de SC1\par}
+Teorema \#1357 del Índice Maestro de MILO\\
+{\small\texttt{morfismo\_curva\_hipereliptica\_genero2\_SC1}}\par
+\textbf{Guillermo Antonio Rojas Avilés}\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}\\
+20 de diciembre de 2026
+\end{center}
+\section{Introducción y alcance del resultado}
+El problema $9/9$ pide nueve enteros distintos de la forma $+z^2$, con $z\in\Z_{>0}$, en una matriz primitiva de orden tres. Las tres filas, las tres columnas y las dos diagonales deben sumar lo mismo. Si $E$ es la entrada central y $S$ la suma, las cuatro líneas centrales suman $3S+3E=4S$. De ahí $S=3E$ y cada par opuesto suma $2E$. Primitividad significa que el máximo común divisor de las nueve entradas es uno.
+
+MILO distingue los niveles por el número de primos distintos de $E$. Después de los cierres internos de $N_1$ y $N_2$, el nivel $N_3$ estudia $E=p^{2a}q^{2b}r^{2c}$ con primos distintos. La sección 8.101 trata la configuración simplemente central SC1 de signos $(1,-1,-1,-1,-1,1)$. Su pregunta local es cómo aprovechar una tercera ecuación de norma que vincula dos representaciones cuadráticas.
+
+\textbf{Teorema \#1357.} Sean $A,B,R,u,v,c_p,c_q\in\Z$ con $A^2+B^2=R^2$. Supóngase que
+\begin{align}
+ c_p^2&=R^2(u^2-v^2)^2+B^2(2uv)^2,\label{p}\\
+ c_q^2&=A^2(u^2-v^2)^2+R^2(2uv)^2.\label{q}
+\end{align}
+Defínanse las formas homogéneas
+\begin{align*}
+ Q_1&=R^2(u^4+v^4)+2(B^2-A^2)u^2v^2,\\
+ Q_2&=A^2(u^4+v^4)+2(A^2+2B^2)u^2v^2.
+\end{align*}
+Entonces $c_p^2=Q_1$, $c_q^2=Q_2$ y
+\begin{equation}\label{prod}
+ (uvc_pc_q)^2=u^2v^2 Q_1 Q_2.
+\end{equation}
+La extensión estudiada aquí determina la separabilidad de los factores para $ABR\ne0$, la acción de la reciprocidad y las condiciones de retorno desde la curva.
+
+\textbf{Delimitación honesta del alcance.} La identidad es universal bajo sus tres hipótesis. La aplicación geométrica produce una condición necesaria. Recuperar las raíces originales requiere pruebas adicionales, incluso cuando la abscisa es cuadrada. Permanecen abiertos el cierre global de $N_3$ y el problema $9/9$ para $\omega(E)\ge4$.
+
+La demostración separa cuatro cuestiones. Primero se identifica la ecuación pitagórica que permite parametrizar las coordenadas. Luego se comprueban las dos formas, la proyección y la ausencia de raíces múltiples. A continuación se obtienen cotas y condiciones exactas de levantamiento. Finalmente se verifican las fibras y se especifica qué afirmaciones comprueba el núcleo de Lean.
+
+\section{Paso 1. Coordenadas y escala de la tercera norma}
+La configuración que motiva el resultado proporciona tres relaciones
+\[
+ c_p^2=R^2V_1^2+B^2V_2^2,\qquad
+ c_q^2=A^2V_1^2+R^2V_2^2,\qquad
+ M^2=V_1^2+V_2^2.
+\]
+En la notación gaussiana de la sección 8.101, la cantidad que tiene por coordenadas $V_1,V_2$ se escribe como el cuadrado de $\pi_p^{2a}\pi_q^{2b}\pi_r^c$. Si la parte real e imaginaria de esta raíz son $u,v$, la multiplicación da $V_1=u^2-v^2$, $V_2=2uv$. La norma da $M=u^2+v^2$, como también prueba el desarrollo
+\[
+ (u^2-v^2)^2+4u^2v^2=u^4+2u^2v^2+v^4.
+\]
+Esta elección evita suponer que toda terna pitagórica entera admite esa forma sin escala. Para entender el caso proyectivo independiente, si $M+V_1\ne0$, poner $s=V_2/(M+V_1)$. La tercera relación implica $s^2=(M-V_1)/(M+V_1)$ y por ello
+\[
+ (V_1,V_2,M)=\tfrac12(M+V_1)(1-s^2,2s,1+s^2).
+\]
+Escribiendo $s=v/u$ aparece una escala racional común que debe dividir también las dos raíces antes de aplicar las identidades homogéneas. Si $M+V_1=0$, la tercera norma fuerza $V_2=0$. Esta dirección se representa por $u=0$. El vector nulo no define punto proyectivo.
+
+\section{Paso 2. Eliminación y necesidad de la hipótesis}
+Sustituir $V_1,V_2$ en la primera relación da
+\begin{align*}
+ c_p^2&=R^2u^4-2R^2u^2v^2+R^2v^4+4B^2u^2v^2\\
+ &=R^2(u^4+v^4)+(4B^2-2A^2-2B^2)u^2v^2=Q_1.
+\end{align*}
+Análogamente, la segunda da
+\begin{align*}
+ c_q^2&=A^2(u^4+v^4)+(4R^2-2A^2)u^2v^2\\
+ &=A^2(u^4+v^4)+(2A^2+4B^2)u^2v^2=Q_2.
+\end{align*}
+La conmutatividad de la multiplicación en $\Z$ permite escribir
+$(uvc_pc_q)^2=u^2v^2c_p^2c_q^2=u^2v^2Q_1Q_2$. Queda probado el enunciado original, incluidos los parámetros nulos.
+
+Para medir el papel de Pitágoras, omítase provisionalmente la igualdad y póngase $\delta=R^2-A^2-B^2$. Restar $Q_1$ al primer miembro de norma da $-2\delta u^2v^2$. Restar $Q_2$ al segundo da $4\delta u^2v^2$. Cuando $uv\ne0$, cualquiera de las dos identidades obliga a $\delta=0$. Si $uv=0$, ambas diferencias se anulan para cualquier $\delta$.
+
+Con $A=B=R=u=v=1$ se pueden tomar $c_p=c_q=2$. Las normas son $4,4$, mientras que las formas dan $2,8$. Incluso el producto coincide, $4\cdot4=2\cdot8$. Este ejemplo distingue el contenido de las dos identidades individuales de la sola identidad multiplicativa.
+
+\section{Paso 3. De las dos formas a una curva de género dos}
+Para $v\ne0$ se toman $t=u^2/v^2$ e $y=uvc_pc_q/v^6$. La potencia seis procede del grado doce del miembro derecho de \eqref{prod}. Con
+\[
+ f(t)=R^2(t-1)^2+4B^2t,\qquad
+ g(t)=A^2(t-1)^2+4R^2t
+\]
+se tiene $Q_1=v^4f(t)$ y $Q_2=v^4g(t)$. Así se obtiene el modelo afín
+\begin{equation}\label{curva}
+ H_2^{(A,B)}\colon\quad y^2=t f(t)g(t).
+\end{equation}
+Es importante distinguir los grados. Las formas iniciales son cuárticas en $u,v$, pero $f,g$ son cuadráticas en $t$. La sustitución absorbe el signo de $u/v$ y la multiplicación conserva únicamente el producto de las ordenadas con su signo.
+
+Bajo $ABR\ne0$ los discriminantes son
+\[
+ \Delta_f=-16A^2B^2,\qquad \Delta_g=16B^2R^2.
+\]
+Por tanto cada factor tiene dos raíces distintas sobre una clausura algebraica. Para descartar una raíz compartida basta observar que
+\[
+ R^2 g(t)-A^2 f(t)=4Ct,\qquad C=R^4-A^2B^2=A^4+A^2B^2+B^4>0.
+\]
+Una raíz común sería cero, imposible porque $f(0)=R^2$ y $g(0)=A^2$. El mismo cálculo da $\operatorname{Res}(f,g)=16C^2$.
+
+En característica cero el polinomio de la derecha de \eqref{curva} tiene cinco raíces simples y grado cinco. La proyección a $t$ del modelo proyectivo liso es de grado dos. Ramifica en esas cinco raíces y en infinito, donde la función tiene polo de orden impar. Por Riemann--Hurwitz, $2g_H-2=2(-2)+6=2$, y por ello $g_H=2$. Este razonamiento geométrico usa los cálculos enteros formalizados y se expone aquí por separado.
+
+\section{Paso 4. Comprobación independiente de los invariantes}
+Sean $a_i,b_i,c_i$ los coeficientes de cada cuadrática en orden decreciente. Para evitar confundir las ordenadas con los términos constantes, en este paso el índice $i$ solo toma los valores $1,2$. Se tiene $a_i=c_i$. Por diferencia de cuadrados,
+\begin{align*}
+ \Delta_f&=4[(B^2-A^2)^2-(A^2+B^2)^2]\\
+ &=4(-2A^2)(2B^2)=-16A^2B^2,\\
+ \Delta_g&=4[(A^2+2B^2)^2-A^4]\\
+ &=4(2B^2)(2A^2+2B^2)=16B^2R^2.
+\end{align*}
+La matriz de Sylvester es
+\[
+ \begin{pmatrix}
+ a_1&b_1&c_1&0\\0&a_1&b_1&c_1\\
+ a_2&b_2&c_2&0\\0&a_2&b_2&c_2
+ \end{pmatrix}.
+\]
+Al desarrollar por la primera columna y agrupar los productos se obtiene
+\[
+ (a_1c_2-a_2c_1)^2-(a_1b_2-a_2b_1)(b_1c_2-b_2c_1).
+\]
+El primer paréntesis es cero y los dos últimos son opuestos. El segundo vale $2[(A^2+B^2)(A^2+2B^2)-A^2(B^2-A^2)]=4C$. El determinante resulta ser $16C^2$. Otra verificación consiste en evaluar $g$ en las dos raíces de $f$. Si son $\alpha,\beta$, entonces $\alpha\beta=1$ y $R^2g(\alpha)=4C\alpha$, $R^2g(\beta)=4C\beta$. Al multiplicar, $R^4g(\alpha)g(\beta)=16C^2$.
+
+Cuando $B=0$ ambas cuadráticas se reducen a $A^2(t-1)^2$. Si $A=0$, $g$ pierde su término de grado dos. Por tanto la identidad entera se prolonga a datos degenerados para los cuales la conclusión geométrica ya no se deduce.
+
+\section{Paso 5. Involución y cotas exactas}
+El intercambio de $u$ y $v$ cambia el signo de $V_1$ y conserva $V_2$. En \eqref{curva} transforma $(t,y)$ en $(1/t,y/t^3)$ para $t\ne0$. Sustituir dos veces devuelve el punto inicial. La potencia tres se justifica por
+\[
+ (1/t) f(1/t)g(1/t)=t^{-5}f(t)g(t)=t^{-6}y^2.
+\]
+La involución permite representar cualquier par recíproco con $0<t\le1$ siempre que $t$ sea positivo. Sobre $t=1$ fija las dos elecciones de ordenada.
+
+Sea $M=u^2+v^2>0$. Los pesos $\rho=V_1^2/M^2$ y $1-\rho=V_2^2/M^2$ pertenecen a $[0,1]$. Por las formas de norma,
+\[
+ \frac{Q_1}{M^2}=B^2+A^2\rho,\qquad
+ \frac{Q_2}{M^2}=R^2-B^2\rho.
+\]
+Se deducen las cotas óptimas en el dominio entero sin restricciones adicionales
+\[
+ B^2 M^2\le Q_1\le R^2 M^2,\qquad
+ A^2 M^2\le Q_2\le R^2 M^2.
+\]
+Cuando $u=v=1$, $\rho=0$ y se alcanzan el extremo inferior de $Q_1$ y el superior de $Q_2$. Para $(u,v)=(1,0)$ se alcanzan los otros dos. Si $AB\ne0$ ambas formas son positivas y todas las desigualdades son estrictas cuando $uv(u^2-v^2)\ne0$. Las cotas son de las formas, no de los exponentes primos.
+
+\section{Paso 6. Criterio de retorno y sus excepciones}
+Para $t>0$ racional, un punto de \eqref{curva} proviene del sistema de las dos normas con parámetros racionales si y solo si $t$ y $f(t)$ son cuadrados racionales. La necesidad se obtiene al dividir $u^2$ por $v^2$ y $c_p^2$ por $v^4$. Para la suficiencia, elíjanse $s,d\in\Q$ con $s^2=t$, $d^2=f(t)$. Como $t>0$ y $ABR\ne0$, el término $4B^2t$ asegura $d\ne0$. Se tiene
+\[
+ \left(\frac{y}{sd}\right)^2=g(t).
+\]
+Basta tomar $(u,v,c_p,c_q)=(s,1,d,y/(sd))$. Si $m$ es un múltiplo común de los denominadores, sustituir $(u,v)$ por $(mu,mv)$ y $(c_p,c_q)$ por $(m^2c_p,m^2c_q)$ produce enteros sin cambiar $t,y$. Esto prueba el retorno a las normas, sin imponer condiciones de primalidad o de distinción de entradas.
+
+Para $t=0$ se toma $(u,v)=(0,1)$ y raíces $R,A$. Para $v=0$ se usa la carta recíproca. Los puntos con $t<0$ no tienen preimagen con $u/v$ racional real. En el origen $u=v=0$ sigue valiendo la identidad polinómica pero no se obtiene una abscisa.
+
+\section{Paso 7. Dos fibras y un contraejemplo}
+\begin{center}
+\begin{minipage}{\linewidth}\centering\small
+\begin{tabular}{lrrr}
+\hline
+$(A,B,R)$ & $\Delta_f$ & $\Delta_g$ & $\operatorname{Res}(f,g)$\\\hline
+$(3,4,5)$ & $-2\,304$ & $6\,400$ & $3\,701\,776$\\
+$(15,8,17)$ & $-230\,400$ & $295\,936$ & $76\,443\,402\,256$\\\hline
+\end{tabular}
+\tablacaption{Invariantes de las dos fibras pitagóricas.}
+\end{minipage}
+\end{center}
+
+En $u=v=1$ se tiene $t=1$, $Q_1=4B^2$, $Q_2=4R^2$. Elegir $c_p=2B$, $c_q=2R$ da $y=4BR$. Las fibras de la tabla producen $(1,80)$ y $(1,544)$. Estos puntos corresponden a $u^2-v^2=0$, por lo que no proporcionan por sí solos una configuración mágica admisible.
+
+\textbf{Un punto que no recupera las dos raíces.} En la primera fibra,
+\[
+ f(t)=25t^2+14t+25,\qquad g(t)=9t^2+82t+9.
+\]
+La diferencia $f-g=16(t-4)(t-1/4)$ permite elegir $t=4$ sin búsqueda numérica. Allí $f(4)=g(4)=481$ y $4\cdot481^2=962^2$. Aunque $(4,962)$ pertenece a la curva y $4$ es cuadrado, se tiene $21^2<481<22^2$. Un entero que es cuadrado de un racional es cuadrado entero, pues el denominador de la fracción reducida debe dividir al numerador. Por tanto ninguna reescala de $u/v=\pm2$ resuelve ambas normas. El producto ha ocultado un factor no cuadrado común.
+
+La cifra de la segunda resultante se obtiene de $17^4-15^2\cdot8^2=69\,121$ y $16\cdot69\,121^2=76\,443\,402\,256$. La primera procede de $5^4-3^2\cdot4^2=481$. En esta fibra el mismo entero aparece como valor común de las dos cuadráticas, lo que explica la elección del punto de prueba.
+
+\subsection*{Qué información permite recuperar el producto}
+Para $t>0$ y $t$ cuadrado, las clases de $f(t)$ y $g(t)$ en $\Q^\times/(\Q^\times)^2$ son iguales. En efecto, $f(t)g(t)=y^2/t$ es un cuadrado y en este grupo toda clase es su propia inversa. La clase común puede ser trivial, como en $t=1$, o no trivial, como en $t=4$ para la primera fibra. La factorización $481=13\cdot37$ identifica dos valoraciones impares. Basta una de ellas para obstruir el levantamiento, aunque ambas aparezcan con multiplicidad par en el producto.
+
+Esta observación proporciona una prueba operativa. Para una abscisa candidata, escribir $t=u^2/v^2$ en términos coprimos, calcular el entero $Q_1$ y comparar su raíz entera con él por elevación al cuadrado. Si $Q_1$ pasa la prueba, la ecuación de la curva y el paso 6 garantizan que $Q_2$ también la pasa. En esta última inferencia es esencial que se haya comprobado previamente la ordenada racional.
+
+\section{Paso 8. Correspondencia formal en Lean 4.36.0 y alcance honesto}
+El extracto \texttt{Teorema1357MorfismoHipereliptica.lean} reproduce la declaración de la sección 8.101. El segundo módulo añade el sufijo \texttt{Verificado} antes de la extensión y reutiliza el primero. En la tabla, P representa \texttt{propext}, C representa \texttt{Classical.choice} y Q representa \texttt{Quot.sound}.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering\footnotesize
+\begin{tabular}{@{}p{8.1cm}p{5.6cm}l@{}}
+\hline
+Declaración & Resultado & Axiomas\\\hline
+\texttt{morfismo\_curva\_hipereliptica\_genero2\_SC1}& Dos formas y producto & P,Q\\
+\texttt{discriminantes\_y\_resultante\_H2\_1357}& Invariantes y signos & P,C,Q\\
+\texttt{involucion\_reciproca\_y\_positividad\_H2\_1357}& Simetría y positividad & P,C,Q\\
+\texttt{testigos\_fibras\_pitagoricas\_H2\_1357}& Dos fibras en $t=1$ & P,Q\\
+\texttt{necesidad\_hipotesis\_pitagorica\_1357}& Fallo sin Pitágoras & P\\
+\texttt{punto\_sin\_levantamiento\_1357}& Obstrucción en $t=4$ & P,C,Q\\
+\texttt{teorema\_1357\_maestro}& Enunciado y cuatro extensiones & P,C,Q\\\hline
+\end{tabular}
+\tablacaption{Dependencias de las declaraciones, según \texttt{\#print axioms}.}
+\end{minipage}
+\end{center}
+
+La compilación serial de ambos módulos dio \texttt{EXIT\_CODE = 0}, sin errores ni advertencias, con cero usos de \texttt{sorry}, \texttt{sorryAx} y \texttt{native\_decide}. El control independiente con SymPy 1.14.0 opera sobre polinomios exactos. La declaración conjunta agrupa el teorema original y las cuatro extensiones iniciales. El punto sin levantamiento se comprueba por separado.
+
+La certificación cubre las identidades en enteros y los ejemplos indicados. La interpretación en el modelo proyectivo liso y el argumento sobre el género pertenecen a la demostración escrita. El problema de clasificar las imágenes racionales que satisfacen todas las condiciones de SC1 sigue abierto.
+\end{document}
